@@ -1,6 +1,8 @@
-# herdr-plusplus: mods for the Herdr desktop app.
+# herdr-plusplus: mods for the Herdr desktop app. Each entry is a folder with
+# mods/<name>/ (what goes into Herdr), a README, a RECIPE.md and a preview.png.
 HERDR_APP_HOME ?= $(HOME)/.config/herdr-app
-MODS := $(patsubst %/mod.json,%,$(wildcard */mod.json))
+MODDIRS := $(patsubst %/mod.json,%,$(wildcard */mods/*/mod.json))
+MODS := $(notdir $(MODDIRS))
 
 .DEFAULT_GOAL := help
 .PHONY: help run install check layout
@@ -12,16 +14,16 @@ help: ## List the targets
 run: install check ## Install every mod and check that it loads
 
 install: ## Copy the mods into Herdr's mods folder (nothing else is touched)
-	@for m in $(MODS); do \
-	  dest="$(HERDR_APP_HOME)/mods/$$m"; \
+	@for src in $(MODDIRS); do \
+	  m=$$(basename $$src); dest="$(HERDR_APP_HOME)/mods/$$m"; \
 	  if [ -L "$$dest" ]; then echo "skip $$m: $$dest is a symlink (managed elsewhere)"; continue; fi; \
-	  mkdir -p "$$dest" && cp $$m/mod.json $$m/*.js "$$dest/" && { cp $$m/*.sh "$$dest/" 2>/dev/null || true; } && echo "installed $$m -> $$dest"; \
+	  mkdir -p "$$dest" && cp $$src/* "$$dest/" && echo "installed $$m -> $$dest"; \
 	done
-	@echo 'Optional key, in the "global" section of $(HERDR_APP_HOME)/keys.json:'
-	@echo '  "cmd-shift-m": "mod.open:move-pane"'
+	@echo 'Keys to merge into $(HERDR_APP_HOME)/keys.json yourself:'; cat */keys.json 2>/dev/null | sed 's/^/  /'
 
 layout: ## Add the Herdr-plusplus layout: Herdr's main plus the Claude status bar (a new file only)
 	@python3 tools/new-layout.py "$(HERDR_APP_HOME)"
 
 check: ## Load each mod once with herdr-app check
-	@for m in $(MODS); do herdr-app check "$$m" 2>&1 | grep -v -i 'stranded' || exit 1; done
+	@for src in $(MODDIRS); do herdr-app check "$$src" 2>&1 | grep -v -i 'stranded' || exit 1; done
+	@git clean -qfX -- '*/mods/*/' 2>/dev/null || true

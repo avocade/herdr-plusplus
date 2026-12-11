@@ -14,7 +14,7 @@ machines and other agents than Claude show no numbers.
 
 Three steps, all by hand or with `make`; nothing edits your settings for you.
 
-1. **The mod**: `make install` (or copy this folder to `~/.config/herdr-app/mods/claude-status`).
+1. **The mod**: `make install` (or copy `mods/claude-status` to `~/.config/herdr-app/mods/claude-status`).
 
 2. **The tap**: Claude Code hands its status JSON only to its status line command, so put
    `statusline-tap.sh` in front of yours in `~/.claude/settings.json`:

@@ -8,7 +8,8 @@
 // (as a split in an existing tab) and turns keep back on. If anything fails after
 // the park, the terminal is kept again as a tab where you are, never left hidden.
 // Props (for agents and tests): { terminal } moves that terminal instead of the
-// focused one; { go: { space, tab } } moves at once (tab null: a new tab).
+// focused one; { filter } starts the list filtered; { go: { space, tab } } moves
+// at once (tab null: a new tab).
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
 import { exec, hc, run, focused, spaces, panes, props, closeOverlay, notify, theme } from "herdr";
@@ -42,11 +43,11 @@ export default class MovePane extends View {
       !pane ? `${terminal} has no pane to move.` :
       here?.machine ? "Only spaces on this computer for now." : null;
     this.source = this.why ? null : { terminal, tab: pane.tab, space: here?.id };
-    this.filter = "";
+    this.filter = p.filter ?? "";
     this.at = 0;
     this.busy = false;
     this.error = null;
-    this.input = InputState.new({ placeholder: "Move to a space or tab…" });
+    this.input = InputState.new({ placeholder: "Move to a space or tab…", value: this.filter });
     this.input.on("change", (_e, cx) => { this.filter = this.input.value(); this.at = 0; cx.notify(); });
     this.input.on("submit", (_e, cx) => { this.pick(this.rows()[this.at]); cx.notify(); });
     this.input.focus();

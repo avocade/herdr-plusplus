@@ -16,8 +16,8 @@ It moves the *focused* pane. If an agent's pane has focus, the agent moves.
 
 ## Install
 
-Copy this folder to `~/.config/herdr-app/mods/move-pane`, then add the key to the
-`global` section of `~/.config/herdr-app/keys.json`:
+Copy `mods/move-pane` to `~/.config/herdr-app/mods/move-pane` (or run `make install`),
+then add the key from `keys.json` to the `global` section of `~/.config/herdr-app/keys.json`:
 
 ```json
 "cmd-shift-m": "mod.open:move-pane"

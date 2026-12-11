@@ -24,7 +24,7 @@ no hooks, no files outside that folder. It refuses to write through a symlinked 
 The status bar needs one line in Claude Code's settings, which you add yourself: see
 [claude-status](claude-status/).
 
-By hand: copy a folder into `~/.config/herdr-app/mods/`, then follow its README.
+By hand: copy a mod's `mods/<name>/` folder into `~/.config/herdr-app/mods/`, then follow its README.
 
 Tested with herdr-app 0.1.21 and herdr-core 0.1.23 on macOS.
 
