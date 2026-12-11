@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Move pane",
+  "focusable": true,
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 520, "height": 0.6 },
+  "palette": [
+    { "title": "Move this pane to another space", "command": "mod.open", "args": { "name": "move-pane" }, "words": "move pane space relocate send transfer new space" }
+  ]
+}
